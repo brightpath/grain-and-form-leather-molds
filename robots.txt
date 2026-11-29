@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grain-and-form-leather-molds.pages.dev/sitemap.xml
