@@ -1,0 +1,108 @@
+{
+  "products": [
+    {
+      "id": "western-scroll-repeating",
+      "name": "Western Scroll Repeating",
+      "category": "belts",
+      "priceLabel": "$52",
+      "spec": "165 × 38 mm · aluminum",
+      "description": "A continuous border for belts and straps. Cut to repeat without losing the flow of the scroll.",
+      "image": "assets/img/cat-belts.png",
+      "imageAlt": "Western scroll repeating belt mold",
+      "featured": true,
+      "status": "published",
+      "order": 1
+    },
+    {
+      "id": "narrow-vine-border",
+      "name": "Narrow Vine Border",
+      "category": "belts",
+      "priceLabel": "$46",
+      "spec": "120 × 30 mm · aluminum",
+      "description": "A quieter repeating line for slim straps, key fobs and small leather goods.",
+      "image": "assets/img/cat-belts.png",
+      "imageAlt": "Floral border belt stamp mold on leather",
+      "featured": false,
+      "status": "published",
+      "order": 2
+    },
+    {
+      "id": "corner-floral",
+      "name": "Corner Floral",
+      "category": "one-piece",
+      "priceLabel": "$50",
+      "spec": "89 × 76 mm · 2A12 alloy",
+      "description": "Single-sided relief with soft petals and a firm outline. Made for press embossing.",
+      "image": "assets/img/cat-one-piece.png",
+      "imageAlt": "Corner floral one-piece embossing mold",
+      "featured": true,
+      "status": "published",
+      "order": 3
+    },
+    {
+      "id": "bloom-panel",
+      "name": "Bloom Panel",
+      "category": "one-piece",
+      "priceLabel": "$48",
+      "spec": "70 × 70 mm · 2A12 alloy",
+      "description": "A compact floral panel that sits cleanly on bag fronts, notebook covers and panels.",
+      "image": "assets/img/cat-one-piece.png",
+      "imageAlt": "Floral relief mold and leather impression",
+      "featured": false,
+      "status": "published",
+      "order": 4
+    },
+    {
+      "id": "dragon-eye",
+      "name": "Dragon Eye",
+      "category": "two-piece",
+      "priceLabel": "$63+",
+      "spec": "Made to order · steel",
+      "description": "A paired relief mold with a raised centre and a crisp outer edge. Built for a deeper press.",
+      "image": "assets/img/cat-two-piece.png",
+      "imageAlt": "Dragon eye two-piece embossing mold",
+      "featured": true,
+      "status": "published",
+      "order": 5
+    },
+    {
+      "id": "deep-relief-pair",
+      "name": "Deep Relief Pair",
+      "category": "two-piece",
+      "priceLabel": "$78+",
+      "spec": "Made to order · steel",
+      "description": "Two matched halves for designs that need height as well as line — the deepest mark we make.",
+      "image": "assets/img/cat-two-piece.png",
+      "imageAlt": "Two-piece relief mold set",
+      "featured": false,
+      "status": "published",
+      "order": 6
+    },
+    {
+      "id": "skull-mark",
+      "name": "Skull Mark",
+      "category": "hand-stamps",
+      "priceLabel": "$31",
+      "spec": "13 mm · 304 stainless",
+      "description": "A compact stamp for mallet work. Small footprint, clean detail, no fuss.",
+      "image": "assets/img/cat-hand-stamps.png",
+      "imageAlt": "Skull hand stamp for leather",
+      "featured": true,
+      "status": "published",
+      "order": 7
+    },
+    {
+      "id": "studio-marks-set",
+      "name": "Studio Marks Set",
+      "category": "hand-stamps",
+      "priceLabel": "$28+",
+      "spec": "10–18 mm · 304 stainless",
+      "description": "A small run of geometric stamps for makers who like a consistent signature on every piece.",
+      "image": "assets/img/cat-hand-stamps.png",
+      "imageAlt": "Set of small steel leather hand stamps",
+      "featured": false,
+      "status": "published",
+      "order": 8
+    }
+  ]
+}
