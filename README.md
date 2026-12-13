@@ -1,6 +1,6 @@
 # GRAIN & FORM
 
-A static, English-language website for a small studio making leather stamp molds and embossing tools. The visual direction is an editorial craft-magazine look: warm paper white, deep ink brown, brass accents, serif display type, and generous negative space.
+A static, English-language website for a small studio making leather stamp molds and embossing tools. The visual direction is museum minimalism: cloud-white canvas, near-black ink, a single restrained accent, oversized light-weight serif display type, and generous negative space. A full-width hero banner shows a hand-tooled leather wallet with carving stamps on a workbench.
 
 **Live site:** https://grain-and-form-leather-molds.pages.dev/
 
