@@ -1,0 +1,103 @@
+# Decap CMS configuration — GRAIN & FORM
+# GitHub OAuth App 的 Client ID（公开值，可安全写在前端配置里）。
+# 说明：Decap CMS 使用 OAuth 隐式授权，静态后台只需要 Client ID，不需要 Client Secret。
+#       切勿把 Client Secret 写进本文件或任何前端代码。
+
+backend:
+  name: github
+  repo: brightpath/grain-and-form-leather-molds
+  branch: main
+  client_id: Ov23liRjAww9YyQ5nYfC
+  # 可选：本地开发时可用下面的 git-gateway + netlify identity，本方案走 github backend。
+
+# 编辑者登录方式
+site_url: https://grain-and-form-leather-molds.pages.dev
+display_url: https://grain-and-form-leather-molds.pages.dev
+
+# 媒体（图片）目录：与仓库现有路径一致；图片字段用 string 手动填路径，不自动上传，
+# 以免改动你已确认的商品图。若以后要后台传图，可改为 image widget + media_folder。
+media_folder: assets/img
+public_folder: /assets/img
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    description: "The mold catalog. 'Featured' products show on the home page; 'status' controls publish."
+    files:
+      - file: content/products.json
+        label: Product catalog
+        name: catalog
+        fields:
+          - label: Products
+            name: products
+            widget: list
+            hint: "Each entry is one mold. Drag to reorder; 'Order' is a fallback sort key."
+            summary: "{{fields.name}} — {{fields.priceLabel}}"
+            fields:
+              - { label: "Name", name: "name", widget: string }
+              - label: "ID / slug"
+                name: "id"
+                widget: string
+                hint: "Lowercase, hyphens only. Used internally as a stable key."
+              - label: Category
+                name: category
+                widget: select
+                hint: "Must match one of the four category slugs."
+                options:
+                  - { label: "Belt & Repeating", value: "belts" }
+                  - { label: "One-Piece 3D", value: "one-piece" }
+                  - { label: "Two-Piece 3D", value: "two-piece" }
+                  - { label: "Hand Stamps", value: "hand-stamps" }
+              - { label: "Price label", name: "priceLabel", widget: string, hint: "e.g. $52 or $63+" }
+              - { label: "Specs", name: "spec", widget: string, hint: "e.g. 165 × 38 mm · aluminum" }
+              - { label: "Description", name: "description", widget: text }
+              - label: Image path
+                name: image
+                widget: string
+                hint: "Path under assets/img/, e.g. assets/img/cat-belts.png"
+              - { label: "Image alt text", name: "imageAlt", widget: string }
+              - { label: "Featured on home", name: "featured", widget: boolean, default: false }
+              - label: Status
+                name: status
+                widget: select
+                options:
+                  - { label: "Published", value: "published" }
+                  - { label: "Draft", value: "draft" }
+              - { label: "Order", name: "order", widget: number, value_type: int, min: 1 }
+
+  - name: categories
+    label: Categories
+    description: "The four product families shown on the home page and as filters."
+    files:
+      - file: content/categories.json
+        label: Category list
+        name: cats
+        fields:
+          - label: Categories
+            name: categories
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Name", name: "name", widget: string }
+              - { label: "Slug", name: "slug", widget: string, hint: "lowercase-with-hyphens" }
+              - { label: "Meta line", name: "meta", widget: string }
+              - { label: "Image path", name: "image", widget: string }
+              - { label: "Image alt text", name: "imageAlt", widget: string }
+              - { label: "Order", name: "order", widget: number, value_type: int, min: 1 }
+
+  - name: settings
+    label: Site settings
+    description: "Contact email and brand text used across the site."
+    files:
+      - file: content/settings.json
+        label: Settings
+        name: settings
+        fields:
+          - label: Settings
+            name: settings
+            widget: object
+            fields:
+              - { label: "Contact email", name: "contactEmail", widget: string }
+              - { label: "Studio name", name: "studioName", widget: string }
+              - { label: "Tagline", name: "tagline", widget: string }
