@@ -7,8 +7,10 @@ backend:
   name: github
   repo: brightpath/grain-and-form-leather-molds
   branch: main
-  client_id: Ov23liRjAww9YyQ5nYfC
-  # 可选：本地开发时可用下面的 git-gateway + netlify identity，本方案走 github backend。
+  # Decap 的 github 后端默认走 Netlify 认证网关；这里指向自建的 Cloudflare OAuth 代理。
+  base_url: https://grain-and-form-leather-molds.pages.dev
+  auth_endpoint: /api/auth
+  site_domain: grain-and-form-leather-molds.pages.dev
 
 # 编辑者登录方式
 site_url: https://grain-and-form-leather-molds.pages.dev
