@@ -1,6 +1,6 @@
 # GRAIN & FORM
 
-A static, English-language website for a small studio making leather stamp molds and embossing tools. The visual direction is museum minimalism: cloud-white canvas, near-black ink, a single restrained accent, oversized light-weight serif display type, and generous negative space. A full-width hero banner shows a hand-tooled leather wallet with carving stamps on a workbench.
+An English-language website for a small studio making leather stamp molds and embossing tools. The visual direction is a museum-minimal editorial style: cloud-white ground, charcoal ink, light serif display type, generous negative space, and large product photography.
 
 **Live site:** https://grain-and-form-leather-molds.pages.dev/
 
@@ -8,36 +8,83 @@ A static, English-language website for a small studio making leather stamp molds
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Home — hero, four mold categories, studio draft, process and materials |
+| `index.html` | Home — banner, hero, four mold categories, featured molds, studio, process and FAQ |
 | `collection.html` | Product collection with category filtering |
 | `custom.html` | Custom mold service, specs, materials and FAQ |
 | `about.html` | The studio, tools and approach |
 | `contact.html` | Contact details and inquiry form |
 | `privacy.html` | Privacy policy |
+| `admin/` | Decap CMS content manager (edit products / categories / settings) |
+
+## Content management (Decap CMS)
+
+Product data is **not** hard-coded in the HTML. It lives in JSON files under `content/`, is edited through the Decap CMS admin UI, and is rendered into static HTML at build time. This keeps the site fully static (fast, SEO-friendly) while giving non-technical editors a visual backend.
+
+| File | Contents |
+| --- | --- |
+| `content/products.json` | The mold catalog (name, slug, category, price, spec, image, featured, status, order) |
+| `content/categories.json` | The four product families |
+| `content/settings.json` | Contact email and brand text |
+| `admin/config.yml` | Decap CMS field/schema definition and GitHub backend |
+| `admin/index.html` | Decap CMS entry point |
+| `src/` | HTML templates with `<!--#TOKEN#-->` placeholders |
+| `build.js` | Dependency-free Node build script: JSON + templates → `index.html` / `collection.html` |
+
+### Editing content
+
+1. Visit `/admin/` on the live site and sign in with GitHub.
+2. Edit **Products**, **Categories**, or **Site settings** and publish. Decap commits the change to `content/*.json` on `main`.
+3. The Cloudflare Pages build runs `node build.js`, which regenerates the static pages. The change goes live.
+
+Setting `status` to `draft` hides a product from the public site without deleting it. `featured: true` shows a product in the home page "Selected molds" grid.
+
+### One-time setup for the admin backend
+
+The `backend.client_id` in `admin/config.yml` is a placeholder. To enable login:
+
+1. In GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
+   - Application name: `GRAIN & FORM CMS`
+   - Homepage URL: `https://grain-and-form-leather-molds.pages.dev`
+   - Authorization callback URL: `https://grain-and-form-leather-molds.pages.dev/admin/`
+2. Copy the generated **Client ID** and replace `YOUR_GITHUB_OAUTH_CLIENT_ID` in `admin/config.yml`. Commit to `main`.
+3. Grant the app access to the `brightpath/grain-and-form-leather-molds` repository when Decap asks.
+
+No client secret is needed: Decap uses the implicit (browser) OAuth flow for public repos.
 
 ## Features
 
-- Pure static HTML/CSS/JS — no build step and no runtime dependencies
-- Category filtering on the collection page
-- Expandable FAQ on the custom page
-- Mobile navigation and scroll-reveal animations
-- `mailto:` inquiry form (no backend required)
-- Dynamic canonical links, `sitemap.xml` and `robots.txt` for search engines
-- Responsive layout for desktop and mobile
+- Static HTML output — no runtime backend, no tracking, no analytics
+- Visual CMS for products, categories and site settings (Decap CMS + GitHub)
+- Build-time data injection: SEO-friendly static pages backed by editable JSON
+- Category filtering and per-category anchor links on the collection page
+- Mobile navigation, scroll-reveal animations and an expandable FAQ
+- `mailto:` inquiry form (no server needed)
+- Dynamic canonical links, `sitemap.xml` and `robots.txt`
 
 ## Repository structure
 
 ```
 .
+├── admin/
+│   ├── config.yml          # Decap CMS schema + GitHub backend
+│   └── index.html          # CMS entry point
 ├── assets/
 │   ├── css/style.css       # All styles, layout and theme tokens
 │   ├── js/main.js          # Navigation, filtering, FAQ, reveals, canonical
-│   └── img/                # Six editorial studio photographs
+│   └── img/                # Editorial studio photographs + heritage banner
+├── content/
+│   ├── products.json       # Product catalog (edited in CMS)
+│   ├── categories.json     # Product families (edited in CMS)
+│   └── settings.json       # Contact email / brand text (edited in CMS)
+├── src/
+│   ├── index.html          # Home template with placeholders
+│   └── collection.html     # Collection template with placeholders
+├── build.js                # Static build script (Node, no dependencies)
 ├── about.html
-├── collection.html
 ├── contact.html
 ├── custom.html
-├── index.html
+├── index.html              # Generated by build.js — do not edit directly
+├── collection.html         # Generated by build.js — do not edit directly
 ├── privacy.html
 ├── robots.txt
 ├── sitemap.xml
@@ -46,19 +93,21 @@ A static, English-language website for a small studio making leather stamp molds
 
 ## Run locally
 
-Any static file server works. For example:
+Edit `content/*.json` or `src/*.html`, then rebuild:
+
+```bash
+node build.js
+```
+
+Serve the site (any static server works):
 
 ```bash
 python -m http.server 8000
-```
-
-Then open http://localhost:8000/.
-
-With Cloudflare Wrangler installed, you can also use:
-
-```bash
+# or
 wrangler pages dev .
 ```
+
+Open http://localhost:8000/. After changing content, re-run `node build.js` to regenerate the pages.
 
 ## Deployment
 
@@ -66,19 +115,19 @@ Hosted on Cloudflare Pages:
 
 - **Project:** `grain-and-form-leather-molds`
 - **Production branch:** `main`
-- **Build command:** none
+- **Build command:** `node build.js`
 - **Build output directory:** `/` (repository root)
 
-Pushing to `main` updates the live site. To connect your own deployment, create a Pages project pointing at this repository with the settings above.
+Pushing to `main` (including a publish from Decap CMS) triggers the build and updates the live site.
 
 ## Customizing
 
+- **Products / categories / email:** edit through `/admin/` (recommended) or the JSON files in `content/`, then run `node build.js`.
+- **Page layout:** edit the templates in `src/`, then run `node build.js`. Do not edit `index.html` / `collection.html` directly — they are generated.
 - **Colors and typography:** edit the CSS custom properties at the top of `assets/css/style.css`.
-- **Copy and product names:** text lives directly in each HTML page; the four collection cards are in `collection.html`.
-- **Images:** replace the files in `assets/img/` while keeping their filenames, or update the references in the HTML.
-- **Contact email:** the placeholder `hello@grainandform.studio` appears in all six pages (footer and contact sections). Replace every occurrence with a real inbox before launch.
+- **Images:** replace files in `assets/img/` keeping filenames, or update the `image` paths in `content/*.json`.
 - **SEO:** update the absolute URLs in `sitemap.xml` and `robots.txt` if the deployment domain changes.
 
 ## Notes
 
-The photographs in `assets/img/` are AI-generated editorial images created for this site. There is no analytics, tracking or server-side data collection; the privacy policy reflects that static-only setup.
+The photographs in `assets/img/` are studio images created for this site. There is no analytics, tracking or server-side data collection on the public site; the privacy policy reflects that static-only setup.
