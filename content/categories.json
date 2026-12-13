@@ -1,0 +1,36 @@
+{
+  "categories": [
+    {
+      "slug": "belts",
+      "name": "Belt & Repeating",
+      "meta": "Borders · straps · continuous pattern",
+      "image": "assets/img/cat-belts.png",
+      "imageAlt": "Repeating scroll belt stamp mold and embossed leather strip",
+      "order": 1
+    },
+    {
+      "slug": "one-piece",
+      "name": "One-Piece 3D",
+      "meta": "Single-sided · press embossing",
+      "image": "assets/img/cat-one-piece.png",
+      "imageAlt": "Single-piece floral embossing mold and leather impression",
+      "order": 2
+    },
+    {
+      "slug": "two-piece",
+      "name": "Two-Piece 3D",
+      "meta": "Paired relief · deeper build",
+      "image": "assets/img/cat-two-piece.png",
+      "imageAlt": "Two-piece dragon eye relief mold with leather impression",
+      "order": 3
+    },
+    {
+      "slug": "hand-stamps",
+      "name": "Hand Stamps",
+      "meta": "Compact · mallet work",
+      "image": "assets/img/cat-hand-stamps.png",
+      "imageAlt": "Small steel leather hand stamps and stamped leather swatch",
+      "order": 4
+    }
+  ]
+}
