@@ -583,3 +583,17 @@ a:hover .photo img { transform: scale(1.035); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---- News / journal ---- */
+.news-item { max-width: 780px; padding: 46px 0; border-bottom: 1px solid var(--line); }
+.news-list .news-item:first-child { padding-top: 0; }
+.news-list .news-item:last-child { border-bottom: 0; }
+.news-meta { display: flex; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+.news-meta .news-num { font-family: var(--mono); font-size: 12px; color: var(--brass-dark); letter-spacing: .1em; }
+.news-title { font-family: var(--display); font-size: clamp(26px, 3vw, 34px); font-weight: 400; line-height: 1.15; margin: 0 0 10px; }
+.news-excerpt { color: var(--ink); font-size: 17px; margin: 0; }
+.news-body { margin-top: 6px; }
+.news-body p { color: var(--ink-soft); font-size: 15px; margin: 14px 0 0; }
+.news-figure { margin: 24px 0 0; }
+.news-figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+.news-figure figcaption { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); margin-top: 10px; letter-spacing: .04em; }
