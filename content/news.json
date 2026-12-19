@@ -1,0 +1,37 @@
+{
+  "news": [
+    {
+      "title": "Two new repeating borders join the collection",
+      "date": "2026-12-15",
+      "slug": "new-repeating-borders",
+      "excerpt": "A scrolling oak border and a narrow rope band, both cut for clean repeats along straps and belts.",
+      "body": "Belt work asks for discipline. A border has to flow along a strap without a visible seam, so both of the new molds were cut with matched end marks and tested on 38 mm strips before they earned a place in the collection.\n\nThe Oak Scroll border runs wide and loose; the Rope Band is narrow enough for glove and small-goods work. Both are one-piece, machined then finished by hand, and pressed the same way you would press them in your own shop.\n\nYou can find both in the Belt & Repeating section of the collection.",
+      "image": "assets/img/cat-belts.png",
+      "imageAlt": "New repeating border molds beside an embossed leather strap",
+      "status": "published",
+      "order": 1
+    },
+    {
+      "title": "January production slots are open",
+      "date": "2026-12-02",
+      "slug": "january-slots-open",
+      "excerpt": "Made-to-order molds ship in the order they are booked. The January bench calendar is now open for commissions.",
+      "body": "Each made-to-order mold is machined, hand finished and pressed on leather before it leaves the bench. Because the work is sequential, we take a limited number of commissions each month.\n\nIf you have a pattern in mind for the new year, now is a good time to reserve a slot. Send us the artwork or a sketch and we will confirm size, depth and price before anything is cut.",
+      "image": "",
+      "imageAlt": "",
+      "status": "published",
+      "order": 2
+    },
+    {
+      "title": "Studio note: why we bevel every edge twice",
+      "date": "2026-11-18",
+      "slug": "why-we-bevel-twice",
+      "excerpt": "A short note on the small finishing step that keeps impressions crisp and leather unmarked.",
+      "body": "A sharp edge will cut a crisp line, but it can also tear the surface of soft vegetable-tanned leather. So every relief edge passes the bench twice: once to cut the shape, once to soften it just enough.\n\nThe second pass is slow work with fine abrasive and a steady hand. It is invisible in the tool and unmistakable in the impression — clean depth, no torn fibers, no halo around the mark.\n\nIt is one of those details that costs an hour and saves a hide.",
+      "image": "",
+      "imageAlt": "",
+      "status": "published",
+      "order": 3
+    }
+  ]
+}
