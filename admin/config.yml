@@ -103,3 +103,39 @@ collections:
               - { label: "Contact email", name: "contactEmail", widget: string }
               - { label: "Studio name", name: "studioName", widget: string }
               - { label: "Tagline", name: "tagline", widget: string }
+
+  - name: news
+    label: News
+    label_singular: News post
+    description: "Studio news shown on the News page, newest first."
+    files:
+      - file: content/news.json
+        label: News posts
+        name: posts
+        fields:
+          - label: Posts
+            name: news
+            widget: list
+            summary: "{{fields.date}} — {{fields.title}}"
+            hint: "The site sorts by date, newest first. Set status to Draft to hide a post."
+            fields:
+              - { label: "Title", name: "title", widget: string }
+              - { label: "Date", name: "date", widget: string, hint: "YYYY-MM-DD" }
+              - label: "ID / slug"
+                name: "slug"
+                widget: string
+                hint: "lowercase-with-hyphens. Becomes the #anchor for this post."
+              - { label: "Excerpt", name: "excerpt", widget: text, required: false, hint: "One-line lead shown above the body." }
+              - label: "Body"
+                name: "body"
+                widget: text
+                hint: "Separate paragraphs with a blank line."
+              - { label: "Image path (optional)", name: "image", widget: string, required: false, hint: "Path under assets/img/, e.g. assets/img/cat-belts.png" }
+              - { label: "Image alt text", name: "imageAlt", widget: string, required: false }
+              - label: Status
+                name: status
+                widget: select
+                options:
+                  - { label: "Published", value: "published" }
+                  - { label: "Draft", value: "draft" }
+              - { label: "Order", name: "order", widget: number, value_type: int, required: false, hint: "Tiebreaker when two posts share a date." }
