@@ -26,6 +26,7 @@ function esc(str) {
 const productsData = loadJSON('content/products.json');
 const categoriesData = loadJSON('content/categories.json');
 const settingsData = loadJSON('content/settings.json');
+const newsData = loadJSON('content/news.json');
 
 const allProducts = productsData.products || [];
 const categories = categoriesData.categories || [];
@@ -35,6 +36,14 @@ const settings = settingsData.settings || {};
 const products = allProducts
   .filter((p) => !p.status || p.status === 'published')
   .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+
+// News posts: published only, newest date first; `order` breaks ties.
+const allNews = newsData.news || [];
+const news = allNews
+  .filter((n) => !n.status || n.status === 'published')
+  .sort((a, b) =>
+    String(b.date || '').localeCompare(String(a.date || '')) ||
+    (Number(a.order) || 0) - (Number(b.order) || 0));
 
 // ---- Card renderers (markup copied verbatim from the original static pages) ----
 
@@ -78,6 +87,36 @@ function productCard(p, anchorSet) {
   ].join('\n');
 }
 
+// ---- Build news.html ----
+function newsItem(n, i) {
+  const num = String(i + 1).padStart(2, '0');
+  const bodyParas = String(n.body || '')
+    .split(/\r?\n\s*\r?\n/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((p) => '      <p>' + esc(p) + '</p>')
+    .join('\n');
+  const figure = n.image
+    ? [
+        '      <figure class="news-figure">',
+        '        <img src="' + esc(n.image) + '" alt="' + esc(n.imageAlt || n.title) + '" loading="lazy">',
+        '        <figcaption>' + esc(n.imageAlt || n.title) + '</figcaption>',
+        '      </figure>'
+      ].join('\n')
+    : '';
+  const excerpt = n.excerpt ? '      <p class="news-excerpt">' + esc(n.excerpt) + '</p>\n' : '';
+  return [
+    '        <article class="news-item reveal" id="' + esc(n.slug || 'news-' + num) + '">',
+    '          <div class="news-meta"><span class="news-num">' + num + '</span><span class="card-meta">' + esc(n.date) + '</span></div>',
+    '          <h2 class="news-title">' + esc(n.title) + '</h2>',
+    excerpt + '          <div class="news-body">',
+    bodyParas,
+    '          </div>',
+    figure,
+    '        </article>'
+  ].join('\n');
+}
+
 function fill(template, token, content) {
   if (!template.includes(token)) {
     throw new Error('Template is missing token ' + token);
@@ -103,9 +142,16 @@ collection = fill(collection, '<!--#PRODUCTS#-->', productsHTML);
 collection = fill(collection, '<!--#RESULT_NOTE#-->', note);
 write('collection.html', collection);
 
+// ---- Build news.html ----
+let newsPage = read('src/news.html');
+const newsHTML = news.map(newsItem).join('\n');
+newsPage = fill(newsPage, '<!--#NEWS#-->', newsHTML);
+write('news.html', newsPage);
+
 // ---- Report ----
 console.log('Build complete.');
 console.log('  products:  ' + products.length + ' published / ' + allProducts.length + ' total');
 console.log('  featured:  ' + featured.length + ' on home page');
 console.log('  categories:' + categories.length + ' rendered');
+console.log('  news:      ' + news.length + ' published / ' + allNews.length + ' total');
 console.log('  contact:   ' + (settings.contactEmail || '(unset)'));
